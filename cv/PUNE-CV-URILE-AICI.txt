@@ -1,0 +1,2 @@
+Pune aici CV-urile tale în PDF, apoi scrie numele lor în config.py (CVS).
+Folderul ăsta nu urcă pe GitHub.

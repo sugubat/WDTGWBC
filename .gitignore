@@ -1,0 +1,23 @@
+# Pornim invers: ignorăm TOT, apoi numim ce are voie să urce.
+# Un fișier nou cu date (evidență, jurnal, CV) rămâne pe calculator fără să-l adaugi aici.
+/*
+!/.gitignore
+!/*.py
+!/app.html
+!/workday_kit_template.html
+!/joburi.bat
+!/requirements.txt
+!/README.md
+!/LICENSE
+!/licente_terti.txt
+!/cv/
+/cv/*
+!/cv/PUNE-CV-URILE-AICI.txt
+
+# Datele tale: nume, telefon, adresă, experiență.
+/profile_data.py
+
+# Parole și chei: niciodată în git, în niciun folder.
+.env
+.env.*
+*.env
