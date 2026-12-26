@@ -151,8 +151,8 @@ def ruleaza(scrie=False, log=print):
     """Întoarce (câte_propuneri_în_așteptare, mesaj). Nu aruncă: runda merge mai departe."""
     user, parola = gmail_alerte._acreditari()
     if not (user and parola):
-        return 0, ("răspunsuri mail: sărit (JOBRADAR_GMAIL_USER / "
-                   "JOBRADAR_GMAIL_APP_PASSWORD nu sunt puse)")
+        return 0, ("răspunsuri mail: sărit (WDTGWBC_GMAIL_USER / "
+                   "WDTGWBC_GMAIL_APP_PASSWORD nu sunt puse)")
     zile = zile_de_acoperit()
     try:
         mails = ia_raspunsuri(user, parola, zile, log=log)

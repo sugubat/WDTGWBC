@@ -1,4 +1,4 @@
-"""Butonul "Trimite în Job Radar": bookmarklet-ul deschide /clip cu pagina curentă,
+"""Butonul "Trimite în WDTGWBC": bookmarklet-ul deschide /clip cu pagina curentă,
 iar aici ghicim titlul, firma și site-ul, ca să confirmi dintr-un click."""
 import html
 import json
@@ -28,7 +28,7 @@ def detect_site(url):
 
 def canonical_url(url):
     """LinkedIn logat pune jobul în ?currentJobId=..., iar căutarea salvează /jobs/view/ID.
-    Aducem totul la /jobs/view/ID, ca anunțul să fie recunoscut dacă e deja în Job Radar."""
+    Aducem totul la /jobs/view/ID, ca anunțul să fie recunoscut dacă e deja în WDTGWBC."""
     m = re.search(r"linkedin\.[a-z.]+.*?(?:currentJobId=|/jobs/view/(?:[^/?]*-)?)(\d{6,})", url)
     return f"https://www.linkedin.com/jobs/view/{m.group(1)}" if m else url
 
@@ -78,14 +78,14 @@ def page(prefill, existing):
     """Pagina mică deschisă de bookmarklet: confirmi, salvezi, se închide."""
     known = ""
     if existing:
-        known = (f'<p class="warn">Deja în Job Radar'
+        known = (f'<p class="warn">Deja în WDTGWBC'
                  + (f' · status: <b>{html.escape(existing)}</b>' if existing != "nou" else "")
                  + '. Dacă salvezi din nou, nu se dublează.</p>')
     sites = ["linkedin", "olx", "bestjobs", "ejobs", "indeed", "peviitor", "manual"]
     opts = "".join(f'<option value="{s}"{" selected" if s == prefill["site"] else ""}>{s}</option>' for s in sites)
     f = {k: html.escape(v) for k, v in prefill.items()}
     return f"""<!doctype html><html lang="ro"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Trimite în Job Radar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Trimite în WDTGWBC</title>
 <style>
  :root {{ --bg:#f6f5f2; --card:#fff; --ink:#1d1d1b; --mute:#6b6a66; --line:#e3e1dc; --acc:#2f6f4f; --warn:#b5651d; }}
  @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --bg:#161615; --card:#1f1f1d; --ink:#ecebe7; --mute:#9a9893; --line:#33322f; --acc:#6fbf94; --warn:#e0a060; }} }}
@@ -103,7 +103,7 @@ def page(prefill, existing):
 </style></head><body>
 <script>try {{ const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; }} catch (e) {{}}</script>
 <main>
-<h1>Trimite în Job Radar</h1>{known}
+<h1>Trimite în WDTGWBC</h1>{known}
 <form id="f">
  <label>Titlul postului</label><input name="title" value="{f['title']}" required>
  <label>Firma</label><input name="company" value="{f['company']}">
@@ -114,7 +114,7 @@ def page(prefill, existing):
  <label>Descriere (se păstrează, ca s-o ai și după ce anunțul dispare)</label>
  <textarea name="description" rows="6">{f['description']}</textarea>
  <input type="hidden" name="url" value="{f['url']}">
- <button type="submit">Salvează în Job Radar</button>
+ <button type="submit">Salvează în WDTGWBC</button>
 </form>
 <p id="res"></p>
 <script>
@@ -125,7 +125,7 @@ document.getElementById("f").addEventListener("submit", async e => {{
   const out = document.getElementById("res");
   if (r.ok) {{
     e.target.remove();
-    out.innerHTML = '<span class="ok">Salvat ✓</span> · <a href="/">Deschide Job Radar</a> · fereastra se închide în 3 secunde';
+    out.innerHTML = '<span class="ok">Salvat ✓</span> · <a href="/">Deschide WDTGWBC</a> · fereastra se închide în 3 secunde';
     setTimeout(() => window.close(), 3000);
   }} else out.textContent = "Eroare: " + ((await r.json()).error || r.status);
 }});

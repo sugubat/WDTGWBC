@@ -1,6 +1,6 @@
 """Import în bloc din pagina „Job tracker” de pe LinkedIn.
 
-De ce: LinkedIn știe la ce ai aplicat (poate sute de poziții), Job Radar nu. Căutarea una
+De ce: LinkedIn știe la ce ai aplicat (poate sute de poziții), WDTGWBC nu. Căutarea una
 câte una ar însemna sute de căutări. Butonul de aici citește lista deschisă în fața ta
 și o trimite în aplicație dintr-un click.
 
@@ -93,7 +93,7 @@ SCRIPT = r"""
   // Nu trimitem formular si nu facem fetch: politica de securitate a LinkedIn
   // (default-src 'none') le blocheaza pe amandoua. Deschidem pagina noastra si ii
   // trimitem datele prin postMessage - singurul canal pe care CSP nu-l controleaza.
-  const payload = { tip: "job-radar-import", site: cfg.site, rows: rows,
+  const payload = { tip: "wdtgwbc-import", site: cfg.site, rows: rows,
     tab: (document.querySelector('[aria-pressed="true"], .artdeco-pill--selected') || {}).innerText || "" };
   const w = window.open("http://127.0.0.1:__PORT__/import#primeste", "_blank");
   if (!w) { alert("Browserul a blocat fereastra noua. Permite ferestrele pop-up pentru pagina asta si incearca din nou."); return; }
@@ -105,7 +105,7 @@ SCRIPT = r"""
   }, 200);
   // Pagina noastra confirma primirea; atunci ne oprim din trimis.
   window.addEventListener("message", e => {
-    if (e.data === "job-radar-ok") clearInterval(t);
+    if (e.data === "wdtgwbc-ok") clearInterval(t);
   });
 })()
 """
@@ -242,7 +242,7 @@ def page(rows, known, port=PORT):
            background:var(--card); color:var(--ink); }}
 </style></head><body><div class="wrap">
 <h1>{len(rows)} aplicări găsite pe pagina LinkedIn</h1>
-<p class="meta">{len(nou)} intră ca anunțuri noi · {deja} sunt deja în Job Radar (li se marchează doar aplicarea).
+<p class="meta">{len(nou)} intră ca anunțuri noi · {deja} sunt deja în WDTGWBC (li se marchează doar aplicarea).
   Nimic nu se scrie până nu apeși butonul.</p>
 <form method="POST" action="http://127.0.0.1:{port}/import/confirm">
   <input type="hidden" name="payload" value="{e(json.dumps(rows, ensure_ascii=False))}">
@@ -253,7 +253,7 @@ def page(rows, known, port=PORT):
       <option value="răspuns">răspuns primit, fără verdict</option>
     </select></label>
     <label>CV trimis: <select name="cv">{"".join(f'<option value="{e(k)}">{e(c["name"])}</option>' for k, c in config.CVS.items())}</select></label>
-    <button type="submit">Importă în Job Radar</button>
+    <button type="submit">Importă în WDTGWBC</button>
   </div>
 </form>
 <table><tr><th>Poziție</th><th>Firmă</th><th>Locație</th><th>Aplicat</th><th></th></tr>{body}</table>
@@ -268,7 +268,7 @@ def done_page(res, port=PORT):
  a{{color:#1f6b45}}</style></head><body>
 <h1>Gata</h1>
 <p>{res['added']} anunțuri noi · {res['marked']} aplicări marcate · {res['skipped']} sărite (erau deja marcate).</p>
-<p><a href="http://127.0.0.1:{port}/">Înapoi în Job Radar</a></p>
+<p><a href="http://127.0.0.1:{port}/">Înapoi în WDTGWBC</a></p>
 </body></html>"""
 
 
@@ -289,9 +289,9 @@ function trimite(rows, site, tab) {
 
 window.addEventListener("message", e => {
   const d = e.data;
-  if (!d || d.tip !== "job-radar-import" || !Array.isArray(d.rows)) return;
+  if (!d || d.tip !== "wdtgwbc-import" || !Array.isArray(d.rows)) return;
   // Confirmăm, ca fila cealaltă să nu mai retrimită.
-  try { e.source.postMessage("job-radar-ok", "*"); } catch (err) {}
+  try { e.source.postMessage("wdtgwbc-ok", "*"); } catch (err) {}
   document.getElementById("astText").textContent =
     d.rows.length + " anunțuri primite, le pregătesc…";
   trimite(d.rows, d.site, d.tab);
@@ -338,14 +338,14 @@ de pe ecranul tău și o aduce aici, în loc să cauți fiecare poziție pe rân
   <p><b>Pasul 1 — pune butonul în bara de marcaje</b></p>
   <p class="mute">Nu apăsa pe el aici. <b>Trage-l cu mouse-ul</b> în bara cu dosarele de sub
     adresă (Torrent, Arta, shopping…). Acolo rămâne, ca un marcaj obișnuit.</p>
-  <p><a class="drag" href="{bookmarklet()}">📥 Importă în Job Radar</a>
+  <p><a class="drag" href="{bookmarklet()}">📥 Importă în WDTGWBC</a>
      <span class="mute" style="margin-left:12px">← trage de aici ⤴</span></p>
   <p class="mute">Bara nu e vizibilă? <code>Ctrl+Shift+B</code>.</p>
   <details style="margin-top:14px">
     <summary class="mute" style="cursor:pointer">Nu merge trasul cu mouse-ul? Fă marcajul manual</summary>
     <ol class="mute">
       <li>Click dreapta pe bara de marcaje → <b>Adaugă marcaj / Add bookmark</b>.</li>
-      <li>Nume: <code>Importă în Job Radar</code></li>
+      <li>Nume: <code>Importă în WDTGWBC</code></li>
       <li>La adresă (URL), lipește tot textul de mai jos:</li>
     </ol>
     <textarea readonly onclick="this.select()" style="width:100%; height:90px; font-size:11px;
@@ -400,5 +400,5 @@ de pe ecranul tău și o aduce aici, în loc să cauți fiecare poziție pe rân
 
 <p class="mute">Butonul doar citește ce e pe ecranul tău. Nu aplică nicăieri, nu trimite nimic
   către LinkedIn și nu folosește contul tău pentru altceva.</p>
-<p><a href="http://127.0.0.1:{port}/">Înapoi în Job Radar</a></p>
+<p><a href="http://127.0.0.1:{port}/">Înapoi în WDTGWBC</a></p>
 </div></body></html>"""

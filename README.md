@@ -1,4 +1,11 @@
-# Job Radar
+# WDTGWBC
+
+<details>
+<summary>De ce WDTGWBC?</summary>
+
+We Decide To Go With a Better Candidate
+
+</details>
 
 Te-ai săturat ca corporațiile și firmele să îți aleagă CV-ul cu AI? Acum e momentul tău să
 aplici și tu cu AI.

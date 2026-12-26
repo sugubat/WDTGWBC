@@ -15,8 +15,8 @@ CE ADUC ALERTELE, de fapt — măsurat, nu presupus:
 PAROLA: NU e scrisă nicăieri în proiect și nu trece prin mine. Se citește din variabile
 de mediu, pe care le pui tu:
 
-    JOBRADAR_GMAIL_USER          adresa (ex. numele.tau@gmail.com)
-    JOBRADAR_GMAIL_APP_PASSWORD  parola de aplicație de 16 caractere
+    WDTGWBC_GMAIL_USER          adresa (ex. numele.tau@gmail.com)
+    WDTGWBC_GMAIL_APP_PASSWORD  parola de aplicație de 16 caractere
 
 O parolă de aplicație NU e parola contului tău: e un cod separat, pe care Google îl face
 pentru un singur program, îl poți revoca oricând din contul tău, și care nu permite
@@ -91,8 +91,8 @@ def _marcheaza_citirea(acum=None):
 
 def _acreditari():
     """(user, parola) din mediu, sau (None, None). Nu citește și nu scrie niciun fișier."""
-    return (os.environ.get("JOBRADAR_GMAIL_USER"),
-            os.environ.get("JOBRADAR_GMAIL_APP_PASSWORD"))
+    return (os.environ.get("WDTGWBC_GMAIL_USER"),
+            os.environ.get("WDTGWBC_GMAIL_APP_PASSWORD"))
 
 
 def _fara_html(h):
@@ -165,8 +165,8 @@ def ruleaza(scrie=False, log=print):
     """Întoarce (câte_anunțuri_noi, mesaj). Nu aruncă: runda zilnică merge mai departe."""
     user, parola = _acreditari()
     if not (user and parola):
-        return 0, ("alerte Gmail: sărit (JOBRADAR_GMAIL_USER / "
-                   "JOBRADAR_GMAIL_APP_PASSWORD nu sunt puse)")
+        return 0, ("alerte Gmail: sărit (WDTGWBC_GMAIL_USER / "
+                   "WDTGWBC_GMAIL_APP_PASSWORD nu sunt puse)")
     zile = zile_de_acoperit()
     try:
         mails = ia_mailuri(user, parola, zile=zile, log=log)

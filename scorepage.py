@@ -177,5 +177,5 @@ def page(port=8770, problems=()):
     <code>profile_data.py</code> (<code>EXPERIENCE</code>).</p>
 </div>
 
-<p><a href="http://127.0.0.1:{port}/">Înapoi în Job Radar</a></p>
+<p><a href="http://127.0.0.1:{port}/">Înapoi în WDTGWBC</a></p>
 </div></body></html>"""

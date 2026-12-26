@@ -31,7 +31,7 @@ import requests
 import config
 import sweep
 
-HEADERS = {"User-Agent": "job-radar-personal/1.0", "Accept": "application/json"}
+HEADERS = {"User-Agent": "wdtgwbc-personal/1.0", "Accept": "application/json"}
 TIMEOUT = 25
 PAUZA = (0.4, 1.1)          # între cereri: sunt API-uri publice, dar nu le batem
 

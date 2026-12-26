@@ -9,7 +9,7 @@ import config
 import signals
 
 API = "https://api.peviitor.ro/v1/search/"
-HEADERS = {"User-Agent": "job-radar-personal/1.0"}
+HEADERS = {"User-Agent": "wdtgwbc-personal/1.0"}
 
 
 def _search(term, city=None, page=1):

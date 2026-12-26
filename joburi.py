@@ -41,7 +41,7 @@ import signals
 import sweep
 
 ROOT = Path(__file__).parent
-TRACKER = Path(os.environ.get("JOBRADAR_TRACKER") or ROOT / "tracker.json")  # suprascris doar la teste
+TRACKER = Path(os.environ.get("WDTGWBC_TRACKER") or ROOT / "tracker.json")  # suprascris doar la teste
 PORT = 8770
 # Repornirea după actualizări (pornire.py, „paznicul”). Ora pornirii: orice .py mai nou de
 # atât înseamnă cod pe care serverul ăsta nu-l are încă în memorie.
@@ -105,10 +105,10 @@ lock = LacatTracker()
 search_state = {"running": False, "kind": None, "log": [], "sites": [], "started": None, "finished": None,
                 "new": None, "closed": None}
 rows_cache = {"mtime": None, "rows": [], "reguli": None}
-# Numărul fix al fiecărui anunț („#1243”), în ordinea în care a intrat în Job Radar. Stă în
+# Numărul fix al fiecărui anunț („#1243”), în ordinea în care a intrat în WDTGWBC. Stă în
 # fișierul lui, nu se recalculează din jobs.json: dacă un anunț vechi dispare din bază, cele
 # de după el nu trebuie să-și schimbe numărul, altfel „am ajuns la #800” nu mai înseamnă nimic.
-NUMERE = Path(os.environ.get("JOBRADAR_NUMERE") or ROOT / "numere.json")
+NUMERE = Path(os.environ.get("WDTGWBC_NUMERE") or ROOT / "numere.json")
 
 
 def numeroteaza(db):

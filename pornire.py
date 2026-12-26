@@ -1,4 +1,4 @@
-"""Paznicul Job Radar: pornește joburi.py și îl repornește când i se cere.
+"""Paznicul WDTGWBC: pornește joburi.py și îl repornește când i se cere.
 
 Rulare:  python pornire.py      (joburi.bat face asta pentru tine)
 
@@ -107,18 +107,18 @@ def pid_pe_port():
 
 
 def preia_serverul_vechi():
-    """Dacă Job Radar rulează deja fără paznic (pornit de mână sau de alt thread), îl opresc,
+    """Dacă WDTGWBC rulează deja fără paznic (pornit de mână sau de alt thread), îl opresc,
     ca de acum încolo restarturile să treacă toate prin paznic. Nu în timpul unei căutări."""
     try:
         urllib.request.urlopen(f"http://127.0.0.1:{PORT}/api/search", timeout=5).close()
     except Exception:
         return True                     # portul e liber
     while cautare_in_curs():
-        print("[paznic] Rulează deja o copie Job Radar, cu o căutare în curs. Aștept să termine.")
+        print("[paznic] Rulează deja o copie WDTGWBC, cu o căutare în curs. Aștept să termine.")
         time.sleep(30)
     pid = pid_pe_port()
     if not pid:
-        print(f"[paznic] Rulează deja o copie Job Radar pe portul {PORT} și nu o pot opri eu. "
+        print(f"[paznic] Rulează deja o copie WDTGWBC pe portul {PORT} și nu o pot opri eu. "
               "Închide-o și pornește din nou.")
         return False
     subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True)
@@ -141,7 +141,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     lacat = ia_lacatul()    # noqa: F841 (ținut deschis până la ieșire)
     if lacat is None:
-        print("[paznic] Job Radar rulează deja, cu paznicul lui. Deschid pagina și ies.")
+        print("[paznic] WDTGWBC rulează deja, cu paznicul lui. Deschid pagina și ies.")
         import webbrowser
         webbrowser.open(f"http://127.0.0.1:{PORT}/")
         return
@@ -163,13 +163,13 @@ def main():
                 caderi = [t for t in caderi if acum - t < FEREASTRA_CADERI] + [acum]
                 if len(caderi) > MAX_CADERI:
                     text = (f"aplicația a căzut de {len(caderi)} ori în 15 minute (ultimul cod {cod}). "
-                            "Mă opresc. Închide ferestrele Job Radar și pornește joburi.bat.")
+                            "Mă opresc. Închide ferestrele WDTGWBC și pornește joburi.bat.")
                     scrie_istoric(text)
                     EROARE.write_text(f"{ora()}\n{text}\n", encoding="utf-8")
                     return
                 if cod == 2:
                     # 2 = portul tot ocupat după 2 minute: îl ține o copie pornită fără paznic.
-                    scrie_istoric("portul e ocupat de altă copie Job Radar. Încerc s-o preiau.")
+                    scrie_istoric("portul e ocupat de altă copie WDTGWBC. Încerc s-o preiau.")
                     if not preia_serverul_vechi():
                         return
                 else:

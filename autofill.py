@@ -147,7 +147,7 @@ SCRIPT = r"""
   var esc = function (s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
   box.innerHTML =
     '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">' +
-      '<b style="font-size:14px">Job Radar: ' + done.length + ' câmpuri completate</b>' +
+      '<b style="font-size:14px">WDTGWBC: ' + done.length + ' câmpuri completate</b>' +
       '<button id="jr-close" style="margin-left:auto;border:1px solid #e3e1dc;background:#fff;border-radius:6px;cursor:pointer;padding:2px 8px">✕</button></div>' +
     (done.length ? '<div style="color:#2f6f4f">' + done.map(function (d) { return '✓ ' + esc(d); }).join('<br>') + '</div>' : '') +
     (manual.length ? '<div style="margin-top:8px;color:#b5651d">⚠ De ales manual (listă specială): ' + manual.map(esc).join(', ') + '</div>' : '') +
